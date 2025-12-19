@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%) !important;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(10px);
+      width: 100% !important;
+      max-width: 420px !important;
+      padding: 40px !important;
+      border-radius: 20px !important;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+      animation: slideUp 0.7s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .container img {
+      width: 80px !important;
+      height: 80px !important;
+      margin: 0 auto 15px !important;
+      display: block !important;
+      animation: float 3s ease-in-out infinite;
+      border-radius: 0 !important;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .container h2 {
+      font-size: 28px;
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .container input {
+      padding: 14px 16px !important;
+      border: 2px solid rgba(102, 126, 234, 0.2) !important;
+      border-radius: 10px !important;
+      font-size: 15px !important;
+      margin: 8px 0 !important;
+      transition: all 0.3s ease;
+      background: rgba(102, 126, 234, 0.02) !important;
+    }
+
+    .container input:focus {
+      outline: none;
+      border-color: #667eea !important;
+      background: rgba(102, 126, 234, 0.05) !important;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1) !important;
+    }
+
+    .container button {
+      width: 100% !important;
+      padding: 14px 20px !important;
+      background: linear-gradient(135deg, #667eea, #764ba2) !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 10px !important;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3) !important;
+    }
+
+    .container button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4) !important;
+    }
+
+    .container button:active {
+      transform: translateY(-1px);
+    }
+
+    .error {
+      color: #e53e3e;
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      min-height: 20px;
+      animation: shake 0.5s ease-in-out;
+    }
+
+    .error.success {
+      color: #22863a;
+      animation: none;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .link a {
+      text-decoration: none;
+      color: #667eea;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .link a:hover {
+      color: #764ba2;
+    }
+
+    .link a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      transition: width 0.3s ease;
+    }
+
+    .link a:hover::after {
+      width: 100%;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      color: #667eea;
+      font-weight: 600;
+      margin-top: 15px;
+    }
+
+    .spinner {
+      border: 3px solid rgba(102, 126, 234, 0.2);
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="container">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Login">
+    <h2>Student Login</h2>
+
+    <input id="rollno" placeholder="Roll Number" type="text">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="login()">🔐 Login</button>
+
+    <p class="error" id="msg"></p>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Logging in...</p>
+    </div>
+
+    <div class="link">
+      New user? <a href="register.html">Register here</a>
+    </div>
+  </div>
+</div>
+
+<script>
+async function login() {
+  const rollNoInput = document.getElementById("rollno");
+  const passwordInput = document.getElementById("password");
+  const msg = document.getElementById("msg");
+  const loading = document.getElementById("loading");
+  const btn = document.querySelector("button");
+
+  const Roll_no = rollNoInput.value;
+  const password = passwordInput.value;
+
+  if (!Roll_no || !password) {
+    msg.innerText = "Please fill in all fields";
+    msg.className = "error";
+    return;
+  }
+
+  msg.innerText = "";
+  loading.style.display = "block";
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("http://localhost:3000/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ Roll_no, password })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      localStorage.setItem("token", data.token);
+      msg.innerText = "✅ Login successful! Redirecting...";
+      msg.className = "error success";
+      setTimeout(() => {
+        window.location.href = "dashboard.html";
+      }, 800);
+    } else {
+      msg.innerText = data.message || "Login failed";
+      msg.className = "error";
+    }
+  } catch (err) {
+    msg.innerText = "❌ Server not reachable";
+    msg.className = "error";
+  } finally {
+    loading.style.display = "none";
+    btn.disabled = false;
+  }
+}
+
+document.getElementById("password").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") login();
+});
+</script>
+
+  </div>
+</div>
+
+</body>
+</html>
